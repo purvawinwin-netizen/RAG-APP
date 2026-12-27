@@ -1,0 +1,9 @@
+# Everything the project needs. Install with:   pip install -r requirements.txt
+# sentence-transformers pulls in PyTorch, which is most of the download (~2 GB).
+# Do not add LangChain, FAISS or a database - this project does not use them.
+sentence-transformers>=6.3
+numpy>=2.0
+pypdf>=7.0
+groq>=1.0
+python-dotenv>=1.2
+streamlit>=1.69

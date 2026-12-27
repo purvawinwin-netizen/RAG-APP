@@ -1,0 +1,18 @@
+# Your API key. Never upload this.
+.env
+
+# Your virtual environment - thousands of files, rebuildable.
+venv/
+.venv/
+
+# Python's compiled cache.
+__pycache__/
+*.pyc
+
+# The saved index: big, and rebuildable with build_index.py.
+index_vectors.npy
+index_chunks.json
+uploaded.pdf
+
+# Streamlit secrets, if you ever use them instead of .env.
+.streamlit/secrets.toml
