@@ -8,6 +8,7 @@ If the answer is not in the document, it replies exactly: "This is not covered i
 | File | What it is |
 |---|---|
 | `test_llm.py` | Proves your Groq key works. Run this first. |
+| `test_rag.py` | Checks that answers only use citations from retrieved pages. |
 | `embeddings_demo.py` | Shows how a sentence becomes numbers. No key needed. |
 | `build_index.py` | Turns a PDF into vectors saved on disk. Run once per document. |
 | `rag.py` | Answers one question from the saved index, in the terminal. |
@@ -30,6 +31,12 @@ and put your key after `GROQ_API_KEY=`. Copy `.env.example` if you want the exac
     python build_index.py "yourfile.pdf"
     python rag.py "when do I get my deposit back?"
     streamlit run app.py
+
+## Tests
+
+Run the citation validation tests without an API key:
+
+    python -m unittest test_rag
 
 ## Accuracy
 

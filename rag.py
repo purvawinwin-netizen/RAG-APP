@@ -130,10 +130,17 @@ def answer_question(question, vectors, chunks, k=TOP_K):
     passages = search(question, vectors, chunks, k)
     system, user = build_prompt(question, passages)
     result = parse_reply(ask_groq(system, user))
+    cited_page = result["cited_page"]
+    valid_citation = (
+        isinstance(cited_page, int)
+        and not isinstance(cited_page, bool)
+        and any(cited_page == passage["page"] for passage in passages)
+    )
 
-    # Enforce the refusal ourselves. If the model says it did not find the
-    # answer, the user gets the exact sentence, not a paraphrase of it.
-    if not result["found"]:
+    # Enforce the refusal ourselves when the answer is not found or its
+    # citation does not point to one of the retrieved passages.
+    if not result["found"] or not valid_citation:
+        result["found"] = False
         result["answer"] = REFUSAL
         result["cited_page"] = None
 
