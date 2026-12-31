@@ -16,10 +16,15 @@ setAnswer('Type a question first.')
 return
 }
 setLoading(true)
-setTimeout(() => {
-setAnswer('You asked: "' + question + '". The backend is not connected yet, so this is a placeholder answer.')
-setLoading(false)
-}, 600)
+fetch('/api/ask/', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ question: question }),
+})
+.then((response) => response.json())
+.then((data) => setAnswer(data.answer || data.error || 'No answer.'))
+.catch(() => setAnswer('Could not reach the backend.'))
+.finally(() => setLoading(false))
 }
 
 return (
